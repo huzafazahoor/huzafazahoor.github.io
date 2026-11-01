@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+  <title>MineSweeper — Huzafa Zahoor</title>
+  <style>
+    html, body { margin: 0; height: 100%; background: #0d0e11; color: #eceef2; overflow: hidden;
+      font: 15px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    #game { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+    #loader { position: fixed; inset: 0; display: grid; place-items: center; text-align: center; }
+    .bar { width: 220px; height: 6px; margin: 12px auto 0; background: #262931; border-radius: 3px; overflow: hidden; }
+    .fill { width: 0; height: 100%; background: #f5b841; transition: width 0.2s; }
+  </style>
+</head>
+<body>
+  <canvas id="game" tabindex="-1"></canvas>
+  <div id="loader">
+    <div>
+      <div id="status">Loading MineSweeper…</div>
+      <div class="bar"><div class="fill" id="fill"></div></div>
+    </div>
+  </div>
+  <script src="Build/minesweeper.loader.js"></script>
+  <script>
+    var canvas = document.getElementById('game');
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    createUnityInstance(canvas, {
+      dataUrl: 'Build/minesweeper.data.unityweb',
+      frameworkUrl: 'Build/minesweeper.framework.js.unityweb',
+      codeUrl: 'Build/minesweeper.wasm.unityweb',
+      streamingAssetsUrl: 'StreamingAssets',
+      companyName: 'Huzafa Zahoor',
+      productName: 'MineSweeper',
+      productVersion: '1.0',
+      devicePixelRatio: dpr
+    }, function (progress) {
+      document.getElementById('fill').style.width = Math.round(progress * 100) + '%';
+    }).then(function () {
+      document.getElementById('loader').remove();
+    }).catch(function (err) {
+      document.getElementById('status').textContent = 'Could not start the game: ' + err;
+    });
+  </script>
+</body>
+</html>
