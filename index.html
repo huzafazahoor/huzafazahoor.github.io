@@ -61,7 +61,7 @@
           </div>
           <div class="body">
             <h3>MineSweeper <span class="pill">1,048,576 cells</span></h3>
-            <p>Picture-reveal Minesweeper: every safe cell you open uncovers part of a photo. Pick a grid from 16 × 16 up to 1024 × 1024. Press <b>Tab</b> for Dev View and watch the object pool at work.</p>
+            <p>Picture-reveal Minesweeper: every safe cell you open paints in a piece of a picture, and clearing the board reveals the full image. Pick a grid from 16 × 16 up to 1024 × 1024; the cell colours are re-baked from the picture for each size. Press <b>Tab</b> for Dev View and watch the object pool at work.</p>
             <p class="hard-title">What's hard here</p>
             <ul class="hard">
               <li><b>Virtualized board.</b> The grid is a plain struct array, 8 bytes a cell. About a thousand pooled cell views are bound to whatever is on screen, so a million-cell board draws as cheaply as a small one.</li>
