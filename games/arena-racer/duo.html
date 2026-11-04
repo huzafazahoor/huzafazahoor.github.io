@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Arena Racer · two clients — Huzafa Zahoor</title>
+  <style>
+    html, body { margin: 0; height: 100%; background: #0d0e11; color: #eceef2;
+      font: 14px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    header { display: flex; gap: 16px; align-items: baseline; flex-wrap: wrap; padding: 10px 16px; }
+    header b { color: #f5b841; }
+    header span { color: #9aa0ab; }
+    main { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 0 8px 8px; height: calc(100% - 52px); box-sizing: border-box; }
+    figure { margin: 0; display: flex; flex-direction: column; min-height: 0; }
+    figcaption { padding: 4px 4px 6px; color: #9aa0ab; }
+    iframe { flex: 1; width: 100%; border: 1px solid #262931; border-radius: 10px; background: #000; }
+    @media (max-width: 900px) { main { grid-template-columns: 1fr; height: auto; } iframe { height: 56vw; } }
+  </style>
+</head>
+<body>
+  <header>
+    <b>Two real clients, one private room</b>
+    <span>Each side is its own Photon Fusion connection. Click the left game and press Race. The right client's car drives itself. Press Tab in either one to compare what each side sees.</span>
+  </header>
+  <main>
+    <figure>
+      <figcaption>Client A: you</figcaption>
+      <iframe id="a" title="Arena Racer client A" allow="autoplay; gamepad; fullscreen"></iframe>
+    </figure>
+    <figure>
+      <figcaption>Client B: drives itself (<code>?autopilot=1</code>)</figcaption>
+      <iframe id="b" title="Arena Racer client B" allow="autoplay; gamepad; fullscreen"></iframe>
+    </figure>
+  </main>
+  <script>
+    // A fresh private room per visit, so two visitors' demos never mix.
+    var room = 'duo-' + Math.random().toString(36).slice(2, 8);
+    document.getElementById('b').src = 'index.html?room=' + room + '&autopilot=1';
+    // Give client B a head start, so client A arrives in a race already running and takes over a bot.
+    setTimeout(function () {
+      var a = document.getElementById('a');
+      a.src = 'index.html?room=' + room;
+      a.addEventListener('load', function () { a.focus(); });
+    }, 2500);
+  </script>
+</body>
+</html>

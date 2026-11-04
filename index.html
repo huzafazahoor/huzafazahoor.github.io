@@ -27,6 +27,31 @@
     <section id="play">
       <h2>Play</h2>
       <div class="grid">
+        <article class="card game flagship" data-src="games/arena-racer/index.html">
+          <div class="frame">
+            <button class="play shot" type="button" aria-label="Play Arena Racer" style="background-image: url('games/arena-racer/poster.jpg')">
+              <span class="play-icon" aria-hidden="true">▶</span>
+              <span>Play Arena Racer</span>
+            </button>
+          </div>
+          <div class="body">
+            <h3>Arena Racer <span class="pill">Online multiplayer</span></h3>
+            <p>A six-car racer that runs in your browser. Bots fill every empty seat, so a race starts straight away. Open it in a second window and you're racing yourself online. Press <b>Tab</b> to see the netcode live.</p>
+            <p class="hard-title">What's hard here</p>
+            <ul class="hard">
+              <li><b>Hot-join by authority hand-off.</b> A player who joins takes over a bot's car mid-race. When anyone leaves, the host included, the remaining players take back their cars and the bots, and the race carries on.</li>
+              <li><b>Smooth remote cars.</b> Other cars are drawn between network snapshots. Collisions use where a car is now, not where its last snapshot said it was.</li>
+              <li><b>One clock for everyone.</b> Laps and finishes are timed on the shared network tick, down to a fraction of a tick, so every screen agrees on who won.</li>
+            </ul>
+            <p class="tags">Unity 6 · C# · Photon Fusion 2 (Shared mode) · WebGL</p>
+            <div class="more-row">
+              <a class="more" href="games/arena-racer/index.html" target="_blank" rel="noopener">Play full screen ↗</a>
+              <a class="more" href="games/arena-racer/duo.html" target="_blank" rel="noopener">Two clients side by side ↗</a>
+              <a class="more" href="https://github.com/huzafazahoor/arena-racer" target="_blank" rel="noopener">Source on GitHub ↗</a>
+            </div>
+          </div>
+        </article>
+
         <article class="card game" data-src="games/minesweeper/index.html">
           <div class="frame">
             <button class="play" type="button" aria-label="Play MineSweeper">
