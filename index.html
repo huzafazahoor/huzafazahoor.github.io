@@ -9,7 +9,7 @@
   <meta property="og:description" content="Unity / C# game developer, 4+ years. Console porting, Photon multiplayer, mobile. Play my games in the browser.">
   <meta property="og:type" content="website">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23f5b841'/><text x='16' y='22' font-family='Arial' font-weight='700' font-size='15' text-anchor='middle' fill='%23111'>HZ</text></svg>">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
   <header class="wrap hero">
@@ -35,10 +35,16 @@
             </button>
           </div>
           <div class="body">
-            <h3>MineSweeper</h3>
-            <p>Picture-reveal Minesweeper. Virtualized, pooled grid that handles very large boards; first click is always safe.</p>
-            <p class="tags">Unity 6 · WebGL · Object pooling</p>
-            <a class="more" href="games/minesweeper/index.html" target="_blank" rel="noopener">Open full screen ↗</a>
+            <h3>MineSweeper <span class="pill">1,048,576 cells</span></h3>
+            <p>Picture-reveal Minesweeper: every safe cell you open uncovers part of a photo. Pick a grid from 16 × 16 up to 1024 × 1024. Press <b>Tab</b> for Dev View and watch the object pool at work.</p>
+            <p class="hard-title">What's hard here</p>
+            <ul class="hard">
+              <li><b>Virtualized board.</b> The grid is a plain struct array, 8 bytes a cell. About a thousand pooled cell views are bound to whatever is on screen, so a million-cell board draws as cheaply as a small one.</li>
+              <li><b>View budget.</b> How far you can zoom out depends on how many views the screen would need, so the pool never balloons.</li>
+              <li><b>One input handler.</b> Clicks, holds, pinches and the wheel are mapped from the pointer position to a cell, instead of a handler and an Update on every view.</li>
+            </ul>
+            <p class="tags">Unity 6 · C# · UGUI virtualization · Object pooling · WebGL</p>
+            <a class="more" href="games/minesweeper/index.html" target="_blank" rel="noopener">Play full screen ↗</a>
           </div>
         </article>
 
@@ -128,6 +134,6 @@
     <a href="https://www.upwork.com/freelancers/~011952108a523abedb" target="_blank" rel="noopener">Hire on Upwork</a>
   </footer>
 
-  <script src="main.js"></script>
+  <script src="main.js?v=2"></script>
 </body>
 </html>
