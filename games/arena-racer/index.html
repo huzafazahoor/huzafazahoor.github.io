@@ -23,15 +23,19 @@
       <div class="note">Keyboard or gamepad. Online multiplayer via Photon Fusion 2.</div>
     </div>
   </div>
-  <script src="Build/arena-racer.loader.js"></script>
+  <script>
+    // Bump on every deploy: the build files keep their names, so this is what makes browsers fetch the new ones.
+    var BUILD = '2026-11-04e';
+    document.write('<script src="Build/arena-racer.loader.js?v=' + BUILD + '"><\/script>');
+  </script>
   <script>
     var canvas = document.getElementById('game');
     var dpr = Math.min(window.devicePixelRatio || 1, 2);
 
     createUnityInstance(canvas, {
-      dataUrl: 'Build/arena-racer.data.unityweb',
-      frameworkUrl: 'Build/arena-racer.framework.js.unityweb',
-      codeUrl: 'Build/arena-racer.wasm.unityweb',
+      dataUrl: 'Build/arena-racer.data.unityweb?v=' + BUILD,
+      frameworkUrl: 'Build/arena-racer.framework.js.unityweb?v=' + BUILD,
+      codeUrl: 'Build/arena-racer.wasm.unityweb?v=' + BUILD,
       streamingAssetsUrl: 'StreamingAssets',
       companyName: 'Huzafa Zahoor',
       productName: 'Arena Racer',
