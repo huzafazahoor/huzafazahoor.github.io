@@ -52,6 +52,30 @@
           </div>
         </article>
 
+        <article class="card game flagship" data-src="games/rebound/index.html">
+          <div class="frame">
+            <button class="play shot" type="button" aria-label="Play Rebound" style="background-image: url('games/rebound/poster.jpg')">
+              <span class="play-icon" aria-hidden="true">▶</span>
+              <span>Play Rebound</span>
+            </button>
+          </div>
+          <div class="body">
+            <h3>Rebound <span class="pill">Game AI</span></h3>
+            <p>A top-down tank battle where shells bounce off walls. It plays itself: every match puts two new AI teams on a new map. Open <b>Tuning</b> to change the AI and the rules mid-fight, click any tank to drive it, and press <b>Tab</b> to see what each AI is thinking.</p>
+            <p class="hard-title">What's hard here</p>
+            <ul class="hard">
+              <li><b>AI that plans, not just reacts.</b> Each tank scores every tile it can reach for range, cover and exposure, then sticks to its choice. Teammates share a board so they don't crowd the same spot. Brawlers, snipers and guardians weigh those scores differently.</li>
+              <li><b>Bank shots and dodging.</b> The AI uses the game's own shell physics to look for shots off the walls and to aim ahead of a moving target. Before it fires, it checks where the shell would go if the target dodges, so it doesn't shoot itself or a teammate.</li>
+              <li><b>A simulation you can test.</b> The game runs in plain C# at a fixed 60 Hz, with no Unity code inside. Every map and match comes from a seed, so the same seed plays out the same way. 45 automated tests play whole AI rounds and measure how often tanks get stuck, flip-flop or hit a teammate.</li>
+            </ul>
+            <p class="tags">Unity 6 · C# · Game AI · Deterministic simulation · NUnit · WebGL</p>
+            <div class="more-row">
+              <a class="more" href="games/rebound/index.html" target="_blank" rel="noopener">Play full screen ↗</a>
+              <a class="more" href="https://github.com/huzafazahoor/rebound" target="_blank" rel="noopener">Source on GitHub ↗</a>
+            </div>
+          </div>
+        </article>
+
         <article class="card game" data-src="games/minesweeper/index.html">
           <div class="frame">
             <button class="play" type="button" aria-label="Play MineSweeper">
