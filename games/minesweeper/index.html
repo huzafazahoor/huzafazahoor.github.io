@@ -21,7 +21,7 @@
       <div class="bar"><div class="fill" id="fill"></div></div>
     </div>
   </div>
-  <script src="Build/minesweeper.loader.js?v=4"></script>
+  <script src="Build/minesweeper.loader.js?v=5"></script>
   <script>
     var canvas = document.getElementById('game');
     var dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -29,9 +29,9 @@
     canvas.addEventListener('contextmenu', function (e) { e.preventDefault(); });
 
     createUnityInstance(canvas, {
-      dataUrl: 'Build/minesweeper.data.unityweb?v=4',
-      frameworkUrl: 'Build/minesweeper.framework.js.unityweb?v=4',
-      codeUrl: 'Build/minesweeper.wasm.unityweb?v=4',
+      dataUrl: 'Build/minesweeper.data.unityweb?v=5',
+      frameworkUrl: 'Build/minesweeper.framework.js.unityweb?v=5',
+      codeUrl: 'Build/minesweeper.wasm.unityweb?v=5',
       streamingAssetsUrl: 'StreamingAssets',
       companyName: 'Huzafa Zahoor',
       productName: 'MineSweeper',
