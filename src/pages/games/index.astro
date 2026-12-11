@@ -1,0 +1,246 @@
+---
+// The Games page. Every game loads on its own, lightest first and one at a time from the
+// top, so the first one is playable quickly instead of all of them sharing the bandwidth.
+// Each game sits in a full-width band painted in the game's own background colour, so the
+// frame has no visible edge.
+import Base from "../../layouts/Base.astro";
+import Header from "../../components/Header.astro";
+import Footer from "../../components/Footer.astro";
+import { siteConfig } from "../../config";
+
+const games = [...siteConfig.games].sort((a, b) => a.sizeMb - b.sizeMb);
+const totalMb = games.reduce((sum, g) => sum + g.sizeMb, 0);
+---
+
+<Base title={`Games - ${siteConfig.name}`} dark>
+  <Header dark />
+  <main class="games-page">
+    <section class="mx-auto max-w-6xl px-5 sm:px-8 pt-24 pb-10 sm:pt-28">
+      <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-[#eceef2]">Play</h1>
+      <div class="w-[75px] h-[5px] mt-2 rounded-full bg-[#f5b841]"></div>
+      <p class="mt-6 max-w-2xl text-base sm:text-lg text-[#9aa0ab]">
+        {games.length} games built in Unity, running in your browser. They download one after another,
+        lightest first ({totalMb.toFixed(0)} MB in all). Sound is off until you turn it on in a game.
+      </p>
+    </section>
+
+    {
+      games.map((game, index) => (
+        <section id={game.slug} class="game-band" style={`background-color: ${game.background}`}>
+          <div class="mx-auto max-w-6xl px-0 sm:px-8 py-6 sm:py-10">
+            <div
+              class="game-frame relative w-full overflow-hidden sm:rounded-xl"
+              data-src={`/games/${game.slug}/index.html`}
+              data-name={game.name}
+              data-size={game.sizeMb}
+              style={`background-color: ${game.background}`}
+            >
+              {game.poster && (
+                <img class="poster absolute inset-0 h-full w-full object-cover" src={game.poster} alt="" loading={index === 0 ? "eager" : "lazy"} />
+              )}
+              <button type="button" class="status absolute inset-0 flex flex-col items-center justify-center gap-3 text-center">
+                <span class="status-name text-xl sm:text-2xl font-semibold text-[#eceef2]">{game.name}</span>
+                <span class="status-text text-sm text-[#c9ccd3]">Waiting to load · {game.sizeMb} MB</span>
+                <span class="status-bar"><span class="status-fill"></span></span>
+                <span class="status-hint text-xs text-[#9aa0ab]">Click to load it now</span>
+              </button>
+            </div>
+
+            <div class="px-5 sm:px-0 mt-6 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12">
+              <div class="lg:col-span-5">
+                <h2 class="text-2xl sm:text-3xl font-bold text-[#eceef2]">
+                  {game.name}
+                </h2>
+                <p class="mt-1 text-sm font-semibold text-[#f5b841]">{game.pill}</p>
+                <p class="mt-4 text-[#c9ccd3] leading-relaxed">{game.description}</p>
+                <div class="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold">
+                  <a class="text-[#f5b841] hover:underline" href={`/games/${game.slug}/index.html`} target="_blank" rel="noopener">
+                    Play full screen ↗
+                  </a>
+                  {game.links.map((link) => (
+                    <a class="text-[#f5b841] hover:underline" href={link.href} target="_blank" rel="noopener">
+                      {link.label} ↗
+                    </a>
+                  ))}
+                </div>
+              </div>
+              <div class="lg:col-span-7">
+                <p class="text-xs font-semibold uppercase tracking-widest text-[#9aa0ab]">What's hard here</p>
+                <ul class="mt-3 space-y-3">
+                  {game.hard.map(([head, body]) => (
+                    <li class="text-[#c9ccd3] leading-relaxed">
+                      <b class="text-[#eceef2]">{head}</b> {body}
+                    </li>
+                  ))}
+                </ul>
+                <p class="mt-4 text-sm text-[#9aa0ab]">{game.tags.join(" · ")}</p>
+              </div>
+            </div>
+          </div>
+        </section>
+      ))
+    }
+  </main>
+  <Footer dark />
+</Base>
+
+<style>
+  :global(html.dark-page),
+  :global(html.dark-page body) {
+    background: #0d0e11;
+  }
+  .games-page {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  .game-frame {
+    aspect-ratio: 16 / 9;
+    max-height: 78vh;
+  }
+  .game-frame :global(iframe) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+    /* Hidden until the game reports ready, so its own loader doesn't double up with ours. */
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+  .game-frame[data-state="ready"] :global(iframe) {
+    opacity: 1;
+  }
+  .poster {
+    opacity: 0.35;
+    filter: blur(1px);
+  }
+  .status {
+    cursor: pointer;
+    background: transparent;
+    border: 0;
+    font: inherit;
+  }
+  .status-bar {
+    display: block;
+    width: 220px;
+    height: 6px;
+    border-radius: 3px;
+    background: #262931;
+    overflow: hidden;
+  }
+  .status-fill {
+    display: block;
+    width: 0;
+    height: 100%;
+    background: #f5b841;
+    transition: width 0.2s;
+  }
+  .game-frame[data-state="loading"] .status,
+  .game-frame[data-state="ready"] .status {
+    cursor: default;
+  }
+  .game-frame[data-state="loading"] .status-hint,
+  .game-frame[data-state="ready"] .status,
+  .game-frame[data-state="ready"] .poster {
+    display: none;
+  }
+</style>
+
+<script>
+  type Frame = HTMLElement & { dataset: { src: string; name: string; size: string; state?: string } };
+
+  const frames = Array.from(document.querySelectorAll<Frame>(".game-frame"));
+  // Phones get the top game straight away and the rest only as they scroll near them:
+  // tens of megabytes on mobile data, and several WebGL games at once, is too much.
+  const phone = window.matchMedia("(pointer: coarse)").matches || window.innerWidth < 768;
+  const LOAD_TIMEOUT_MS = 90_000;
+
+  const byWindow = new Map<Window, Frame>();
+  const finished = new Map<Frame, () => void>();
+
+  function setText(frame: Frame, text: string) {
+    const el = frame.querySelector(".status-text");
+    if (el) el.textContent = text;
+  }
+
+  const pending = new Map<Frame, Promise<void>>();
+
+  // The queue waits on a game the visitor already started by clicking, instead of
+  // starting the next one alongside it.
+  function load(frame: Frame): Promise<void> {
+    let promise = pending.get(frame);
+    if (!promise) {
+      promise = start(frame);
+      pending.set(frame, promise);
+    }
+    return promise;
+  }
+
+  function start(frame: Frame): Promise<void> {
+    frame.dataset.state = "loading";
+    setText(frame, `Loading · ${frame.dataset.size} MB`);
+
+    const iframe = document.createElement("iframe");
+    iframe.title = frame.dataset.name;
+    iframe.allow = "fullscreen; autoplay; gamepad";
+    iframe.setAttribute("allowfullscreen", "");
+    iframe.src = frame.dataset.src;
+    frame.appendChild(iframe);
+    if (iframe.contentWindow) byWindow.set(iframe.contentWindow, frame);
+
+    return new Promise((resolve) => {
+      const done = () => {
+        finished.delete(frame);
+        clearTimeout(timer);
+        resolve();
+      };
+      // A game that never reports in still lets the queue move on.
+      const timer = setTimeout(done, LOAD_TIMEOUT_MS);
+      finished.set(frame, done);
+    });
+  }
+
+  window.addEventListener("message", (event) => {
+    const data = event.data;
+    if (!data || data.source !== "unity-game") return;
+    const frame = byWindow.get(event.source as Window);
+    if (!frame) return;
+    if (data.type === "progress") {
+      const fill = frame.querySelector<HTMLElement>(".status-fill");
+      if (fill) fill.style.width = `${Math.round(data.value * 100)}%`;
+    } else if (data.type === "ready") {
+      frame.dataset.state = "ready";
+      finished.get(frame)?.();
+    } else if (data.type === "error") {
+      setText(frame, "This game couldn't start. Try full screen.");
+      finished.get(frame)?.();
+    }
+  });
+
+  function nearView(frame: Frame): Promise<void> {
+    return new Promise((resolve) => {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((e) => e.isIntersecting)) {
+            observer.disconnect();
+            resolve();
+          }
+        },
+        { rootMargin: "300px 0px" },
+      );
+      observer.observe(frame);
+    });
+  }
+
+  // Clicking a waiting game loads it straight away, ahead of the queue.
+  frames.forEach((frame) => {
+    frame.querySelector(".status")?.addEventListener("click", () => load(frame));
+  });
+
+  (async () => {
+    for (let i = 0; i < frames.length; i++) {
+      if (phone && i > 0) await nearView(frames[i]);
+      await load(frames[i]);
+    }
+  })();
+</script>

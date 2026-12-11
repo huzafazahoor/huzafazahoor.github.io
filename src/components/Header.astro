@@ -1,0 +1,63 @@
+---
+import { siteConfig } from "../config";
+
+interface Props {
+  dark?: boolean;
+}
+const { dark = false } = Astro.props;
+
+// Links start with "/" so they work from the Games page as well.
+const items = [
+  { label: "Home", href: "/", show: dark },
+  { label: "About", href: "/#about", show: true },
+  { label: "Games", href: "/games/", show: siteConfig.games.length > 0 },
+  { label: "Work", href: "/#projects", show: siteConfig.projects.length > 0 },
+  { label: "Experience", href: "/#experience", show: siteConfig.experience.length > 0 },
+  { label: "Education", href: "/#education", show: siteConfig.education.length > 0 },
+].filter((item) => item.show);
+
+const linkClass = dark
+  ? "text-gray-300 hover:text-white transition-colors font-medium"
+  : "text-gray-700 hover:text-black transition-colors font-medium";
+---
+
+<header
+  id="header"
+  data-dark={dark ? "true" : "false"}
+  class="fixed top-0 left-0 right-0 z-50 transition-all duration-300"
+>
+  <nav class="max-w-7xl mx-auto px-5 sm:px-8 py-4">
+    <ul class="flex items-center gap-5 sm:gap-8 justify-center text-sm sm:text-base">
+      {
+        items.map((item) => (
+          <li class={item.label === "Games" || item.label === "Home" ? "" : "hidden md:block"}>
+            <a
+              href={item.href}
+              class={item.label === "Games" ? `${linkClass} !text-[var(--accent-color)]` : linkClass}
+            >
+              {item.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+</header>
+
+<script>
+  const header = document.getElementById("header");
+  const dark = header?.dataset.dark === "true";
+  const tint = dark ? ["bg-[#0d0e11]/85", "backdrop-blur-sm"] : ["bg-white/80", "backdrop-blur-sm"];
+  const update = () => {
+    if (window.scrollY > 100) header?.classList.add(...tint);
+    else header?.classList.remove(...tint);
+  };
+  window.addEventListener("scroll", update, { passive: true });
+  update();
+</script>
+
+<style>
+  html {
+    scroll-behavior: smooth;
+  }
+</style>

@@ -1,0 +1,59 @@
+---
+// Home page preview of the games. Nothing heavy loads here: the tiles link to the Games
+// page, which downloads the games themselves.
+import { siteConfig } from "../config";
+const games = siteConfig.games;
+---
+
+{
+  games.length > 0 && (
+    <section id="games" class="p-8 sm:p-12 md:p-16 lg:p-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-start">
+        <div class="lg:col-span-4">
+          <h2 class="text-3xl sm:text-4xl md:text-5xl 2xl:text-6xl font-bold text-gray-900">
+            Play
+          </h2>
+          <div
+            class="w-[75px] h-[5px] mt-2 rounded-full"
+            style={`background-color: ${siteConfig.accentColor}`}
+          />
+          <p class="mt-6 text-base sm:text-lg text-gray-600 leading-relaxed">
+            {games.length} games that run in your browser, each built to show one hard problem solved.
+          </p>
+          <a
+            href="/games/"
+            class="mt-6 inline-flex items-center gap-2 rounded-lg px-5 py-3 font-semibold text-gray-900 transition-transform duration-200 hover:-translate-y-0.5"
+            style={`background-color: ${siteConfig.accentColor}`}
+          >
+            Open the games <span aria-hidden="true">→</span>
+          </a>
+        </div>
+
+        <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-3 gap-4">
+          {games.map((game) => (
+            <a
+              href={`/games/#${game.slug}`}
+              class="group block overflow-hidden rounded-xl sm:rounded-2xl transition-transform duration-300 hover:-translate-y-1"
+              style={`background-color: ${game.background}`}
+            >
+              <div
+                class="aspect-video bg-cover bg-center flex items-end p-3"
+                style={
+                  game.poster
+                    ? `background-image: url('${game.poster}')`
+                    : "background-image: linear-gradient(#262931 2px, transparent 2px), linear-gradient(90deg, #262931 2px, transparent 2px); background-size: 18px 18px; background-position: -1px -1px"
+                }
+              />
+              <div class="p-4">
+                <h3 class="text-lg font-bold text-white">{game.name}</h3>
+                <p class="mt-1 text-sm font-medium" style={`color: ${siteConfig.accentColor}`}>
+                  {game.pill}
+                </p>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}

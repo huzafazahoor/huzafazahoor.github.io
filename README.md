@@ -1,37 +1,35 @@
 # Huzafa Zahoor — portfolio
 
-Static site: `index.html`, `style.css`, `main.js`. No build step. Hosted on GitHub Pages.
+Built with [Astro](https://astro.build) and Tailwind CSS, starting from Ryan Fitzgerald's
+[DevPortfolio](https://github.com/RyanFitzgerald/devportfolio) template (MIT, see
+`TEMPLATE-LICENSE.md`). Hosted on GitHub Pages.
+
+- `src/config.ts`: all the words on the site (about, games, shipped work, experience).
+- `src/pages/index.astro`: the home page.
+- `src/pages/games/index.astro`: the Games page. It loads every game in order, lightest
+  first, starting the next once the one above reports it's ready.
+- `public/games/<name>/`: the Unity WebGL builds, served as they are.
 
 ## Preview locally
 
 ```bash
-python -m http.server 8080
+npm install
+npm run dev
 ```
 
-Then open http://localhost:8080.
-
-## Add a store link to a credited title
-
-In `index.html`, add a link inside the card's `.body`, after the `.tags` line:
-
-```html
-<a class="more" href="https://play.google.com/store/apps/details?id=..." target="_blank" rel="noopener">Google Play ↗</a>
-```
-
-For the plain "Mobile titles" list, wrap the title: `<span><a href="...">Highway Frenzy</a></span>`.
+Then open http://localhost:4321. `npm run build` writes the finished site to `dist/`.
 
 ## Add a playable game
 
-**Self-hosted Unity WebGL build.** In Player Settings > WebGL > Publishing, set Compression to Gzip and turn on Decompression Fallback. Build, copy `Build/` into `games/<name>/`, and copy `games/minesweeper/index.html` there, changing the file names. Then copy the MineSweeper `<article class="card game" ...>` block in `index.html` and point `data-src` at `games/<name>/index.html`.
-
-**itch.io embed.** Upload the WebGL zip to itch.io (Kind of project: HTML). On the game's page, open Edit game > Distribute > Embed game and copy the iframe `src` (`https://itch.io/embed-upload/<id>?color=...`). Use that URL as the card's `data-src`.
+1. In Unity, set Player Settings > WebGL > Publishing > Compression to Gzip and turn on
+   Decompression Fallback. Build it.
+2. Copy `Build/` into `public/games/<name>/`, and copy `public/games/minesweeper/index.html`
+   there, changing the file names. Keep its `tellHost` calls: the Games page waits for
+   `ready` before loading the next game.
+3. Add the game to `games` in `src/config.ts`, with its download size in `sizeMb` (the
+   page sorts by it) and its background colour, so the frame blends into the page.
 
 ## Deploy
 
-```bash
-git add -A
-git commit -m "Update portfolio"
-git push
-```
-
-GitHub Pages republishes in about a minute.
+Push to `main`. `.github/workflows/deploy.yml` builds the site and publishes it in a
+couple of minutes (repo Settings > Pages > Source is "GitHub Actions").

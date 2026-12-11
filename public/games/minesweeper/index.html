@@ -24,6 +24,12 @@
   <script src="Build/minesweeper.loader.js?v=5"></script>
   <script>
     var canvas = document.getElementById('game');
+    // On the Games page this runs in a frame; the page loads the games one at a time and
+    // starts the next one when this one reports it's ready.
+    var embedded = window.parent !== window;
+    function tellHost(type, value) {
+      if (embedded) window.parent.postMessage({ source: 'unity-game', type: type, value: value }, '*');
+    }
     var dpr = Math.min(window.devicePixelRatio || 1, 2);
     // Right click flags a cell, so keep the browser menu out of the way.
     canvas.addEventListener('contextmenu', function (e) { e.preventDefault(); });
@@ -39,10 +45,13 @@
       devicePixelRatio: dpr
     }, function (progress) {
       document.getElementById('fill').style.width = Math.round(progress * 100) + '%';
+      tellHost('progress', progress);
     }).then(function () {
       document.getElementById('loader').remove();
+      tellHost('ready');
     }).catch(function (err) {
       document.getElementById('status').textContent = 'Could not start the game: ' + err;
+      tellHost('error');
     });
   </script>
 </body>
