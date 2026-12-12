@@ -1,0 +1,27 @@
+---
+import { siteConfig } from "../config";
+const { social } = siteConfig;
+---
+
+<section id="contact" class="mx-auto max-w-5xl px-5 py-16 sm:px-8 sm:py-20">
+  <h2 class="text-2xl font-bold tracking-tight sm:text-3xl">Contact</h2>
+  <p class="mt-6 max-w-3xl leading-relaxed text-soft">{siteConfig.contact}</p>
+  <ul class="mt-6 space-y-2">
+    <li>
+      <span class="inline-block w-20 font-mono text-xs text-muted">Email</span>
+      <a href={`mailto:${social.email}`} class="text-amber hover:underline">{social.email}</a>
+    </li>
+    <li>
+      <span class="inline-block w-20 font-mono text-xs text-muted">Upwork</span>
+      <a href={social.upwork} target="_blank" rel="noopener noreferrer" class="text-amber hover:underline">
+        Hire me on Upwork · {social.upworkRating}★
+      </a>
+    </li>
+    <li>
+      <span class="inline-block w-20 font-mono text-xs text-muted">GitHub</span>
+      <a href={social.github} target="_blank" rel="noopener noreferrer" class="text-amber hover:underline">
+        github.com/huzafazahoor
+      </a>
+    </li>
+  </ul>
+</section>

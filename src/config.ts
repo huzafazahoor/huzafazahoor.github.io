@@ -1,49 +1,49 @@
-// All the site's words live here. Sections with an empty list are hidden.
+// All the site's words live here.
 export const siteConfig = {
   name: "Huzafa Zahoor",
-  title: "Unity / C# Game Developer · 4+ years",
-  tagline: "Gameplay systems, online multiplayer, console porting and performance.",
+  role: "Unity / C# developer, 4 years. PC, Xbox and mobile.",
+  credits:
+    "Now at FRAG Games on Bolt Action (Slitherine, Steam). Before that: the Xbox port of Dastaan, an 8-player online horse racer on Photon PUN2, and mobile games. Freelance: Euchre Freekz, a live online card game.",
   description:
-    "Unity / C# game developer, 4+ years. Bolt Action (Slitherine), Xbox porting, Photon multiplayer, mobile. Playable WebGL games.",
-  accentColor: "#d99a1e",
+    "Unity / C# developer, 4 years. Bolt Action (Slitherine), Dastaan Xbox port, Photon multiplayer, mobile. Three games you can play in the browser.",
+  accentColor: "#f5b841",
   social: {
     email: "huzafazahoor1@gmail.com",
     github: "https://github.com/huzafazahoor",
     upwork: "https://www.upwork.com/freelancers/~011952108a523abedb",
+    upworkRating: "5.0",
   },
-  aboutMe:
-    "I'm a Unity developer who has shipped on PC, Xbox and mobile. Most of my work is gameplay systems and online multiplayer, and I like the hard parts: netcode that holds up when players come and go, AI that plans instead of reacting, and code that stays fast on weak hardware. The games on this site run in your browser, so you can judge the work by playing it.",
-  skills: [
-    "Unity",
-    "C#",
-    "Photon Fusion / PUN2",
-    "Mirror",
-    "Supabase",
-    "Xbox porting",
-    "Profiling and pooling",
-    "Game AI",
-    "DOTween",
-    "UniTask",
-    "Android / iOS",
-  ],
 
-  // Playable games, lightest download first: the Games page loads them in this order.
+  about:
+    "I've written Unity games professionally since 2022, at four studios and as a freelancer. Most of that work is gameplay code and online multiplayer: Photon PUN2 for an 8-player horse racer at Coeus, Photon Fusion for Euchre Freekz. At FRAG Games I work on Bolt Action for Slitherine, and I ported Dastaan from PC to Xbox. The three games on the Games page are my own projects; two of them have public source on GitHub.",
+  stack: [
+    "Unity, C#. Photon Fusion 2, PUN2, Mirror. Supabase.",
+    "Platforms: PC (Steam), Xbox, Android, iOS, WebGL. Tools: Unity Profiler, DOTween, UniTask, NUnit.",
+  ],
+  education: "BS Computer Science, FAST-NUCES, 2019–2023.",
+
+  // Playable games. The Games page sorts them by download size and loads the lightest first.
   games: [
     {
       slug: "arena-racer",
       name: "Arena Racer",
       pill: "Online multiplayer",
+      summary: "Six-car online racer on Photon Fusion 2. Bots fill empty seats; players take them over.",
       sizeMb: 11.5,
       poster: "/games/arena-racer/poster.jpg",
       background: "#0d0e11",
       description:
-        "A six-car racer that runs in your browser. Bots fill every empty seat, so a race starts straight away. Open it in a second window and you're racing yourself online. Press Tab to see the netcode live.",
+        "A six-car racer that runs in your browser. Bots fill every empty seat, so a race starts straight away, and anyone who opens the page joins the same race.",
+      tryThis:
+        "Open the two-clients page, then close one of the windows: the bot takes that car back and the race carries on. Press Tab in either window for the netcode view.",
       hard: [
-        ["Hot-join by authority hand-off.", "A player who joins takes over a bot's car mid-race. When anyone leaves, the host included, the remaining players take back their cars and the bots, and the race carries on."],
-        ["Smooth remote cars.", "Other cars are drawn between network snapshots. Collisions use where a car is now, not where its last snapshot said it was."],
-        ["One clock for everyone.", "Laps and finishes are timed on the shared network tick, down to a fraction of a tick, so every screen agrees on who won."],
+        ["Late join takes over a bot.", "Fusion 2 in Shared mode. Every seat is a networked car; a player who joins mid-race is handed state authority of a bot's car. When a player leaves, the master client included, the remaining clients take authority back and the bots drive those cars again. The race doesn't restart."],
+        ["Remote cars.", "Proxies are drawn interpolated between snapshots. Car-to-car collisions use the newest snapshot moved forward by its age, so you don't hit a car where it was a few ticks ago."],
+        ["Timing.", "Line crossings are timed to a fraction of a tick, so lap times and finishing order don't depend on where the 64 Hz tick boundaries fall."],
+        ["Dev View.", "Shows the interpolation timeline, ping, measured send and receive rates, and bandwidth, rather than the config values."],
       ],
       tags: ["Unity 6", "C#", "Photon Fusion 2", "WebGL"],
+      credit: "",
       links: [
         { label: "Two clients side by side", href: "/games/arena-racer/duo.html" },
         { label: "Source on GitHub", href: "https://github.com/huzafazahoor/arena-racer" },
@@ -53,72 +53,74 @@ export const siteConfig = {
       slug: "rebound",
       name: "Rebound",
       pill: "Game AI",
+      summary: "Tank battle with bouncing shells, played by AI teams. Retune the AI mid-match.",
       sizeMb: 13.4,
       poster: "/games/rebound/poster.jpg",
       background: "#121a2b",
       description:
-        "A top-down tank battle where shells bounce off walls. It plays itself: every match puts two new AI teams on a new map. Open Tuning to change the AI and the rules mid-fight, click any tank to drive it, and press Tab to see what each AI is thinking.",
+        "A top-down tank battle where shells bounce off walls. It plays itself: every match puts two new AI teams on a new map.",
+      tryThis:
+        "Press Tab to see each tank's plan, open Tuning to change the AI and the rules mid-fight, or click a tank to drive it.",
       hard: [
-        ["AI that plans, not just reacts.", "Each tank scores every tile it can reach for range, cover and exposure, then sticks to its choice. Teammates share a board so they don't crowd the same spot."],
-        ["Bank shots and dodging.", "The AI uses the game's own shell physics to find shots off the walls and to aim ahead of a moving target, and checks where a shell would go before firing."],
-        ["A simulation you can test.", "Plain C# at a fixed 60 Hz with no Unity code inside. Every match comes from a seed, and 45 automated tests play whole AI rounds."],
+        ["Tactical positioning.", "Each tank scores every reachable tile (from a distance field) for range, cover and exposure, and keeps its choice for a while instead of re-picking every frame. Teammates share a board so they spread out."],
+        ["Shots.", "The AI calls the same shell code the game uses (grid DDA with bounces) to find bank shots and lead moving targets, and checks where a shell ends up if the target dodges before it fires."],
+        ["Testable simulation.", "The sim is a plain C# assembly with no UnityEngine references, at a fixed 60 Hz and seeded per match. NUnit EditMode tests cover the shell physics, map generator and AI, including tests that play whole AI rounds and fail on stuck or dithering tanks."],
       ],
-      tags: ["Unity 6", "C#", "Game AI", "Deterministic simulation", "NUnit", "WebGL"],
+      tags: ["Unity 6", "C#", "Game AI", "NUnit", "WebGL"],
+      credit: "Art: Kenney (CC0). UI art: Layer Lab GUI Pro.",
       links: [{ label: "Source on GitHub", href: "https://github.com/huzafazahoor/rebound" }],
     },
     {
       slug: "minesweeper",
       name: "MineSweeper",
-      pill: "1,048,576 cells",
+      pill: "Performance",
+      summary: "Picture-reveal MineSweeper on boards up to 1024 × 1024, with pooled cell views.",
       sizeMb: 20.7,
-      poster: "",
+      poster: "/games/minesweeper/poster.jpg",
       background: "#0d0e11",
       description:
-        "Picture-reveal Minesweeper: every safe cell you open paints in a piece of a picture. Pick a grid from 16 × 16 up to 1024 × 1024 and set how many mines you want. Press Tab for Dev View and watch the object pool at work.",
+        "Picture-reveal MineSweeper: every safe cell you open paints in a piece of a picture. Grids go from 16 × 16 to 1024 × 1024 (1,048,576 cells), with a slider for how many mines.",
+      tryThis:
+        "Pick 1024 × 1024, press Tab for Dev View and zoom out: the frame shows which cells have a view, and the pool counts update as you go.",
       hard: [
-        ["Virtualized board.", "The grid is a plain struct array, 8 bytes a cell. About a thousand pooled cell views are bound to whatever is on screen, so a million-cell board draws as cheaply as a small one."],
-        ["View budget.", "How far you can zoom out depends on how many views the screen would need, so the pool never balloons."],
-        ["One input handler.", "Clicks, holds, pinches and the wheel are mapped from the pointer position to a cell, instead of a handler on every view."],
+        ["Virtualized board.", "The grid is a plain struct array, 8 bytes a cell. About a thousand pooled cell views are rebound to whatever is on screen, so the view count depends on the screen, not the board size. How far you can zoom out is capped by that view budget."],
+        ["Input.", "Clicks, holds, pinches and the wheel go through one handler that maps the pointer to a cell, instead of a handler on every view."],
       ],
-      tags: ["Unity 6", "C#", "UGUI virtualization", "Object pooling", "WebGL"],
+      tags: ["Unity 6", "C#", "UGUI", "Object pooling", "WebGL"],
+      credit: "Source available on request.",
       links: [],
     },
   ],
 
   // Shipped and credited work, best first.
-  projects: [
+  work: [
     {
       name: "Bolt Action",
-      description: "Turn-based WWII tactics for Slitherine, based on Warlord Games' tabletop rules.",
-      link: "https://store.steampowered.com/app/3856030/Bolt_Action/",
-      skills: ["FRAG Games", "PC (Steam)", "2026"],
+      description: "Turn-based WWII tactics for Slitherine, based on Warlord Games' tabletop rules. I work on it as a Unity developer at FRAG Games.",
+      meta: "FRAG Games · PC (Steam) · 2026",
+      link: { label: "Steam", href: "https://store.steampowered.com/app/3856030/Bolt_Action/" },
     },
     {
-      name: "Dastaan: Xbox port",
-      description: "Ported the PC game to Xbox. Cut GC allocations about 40% with object pooling.",
-      link: "",
-      skills: ["FRAG Games", "Xbox", "Optimization"],
+      name: "Dastaan, Xbox port",
+      description: "Ported the PC game to Xbox. Cut GC allocations by about 40% with object pooling.",
+      meta: "FRAG Games · Xbox",
+      link: null,
     },
     {
       name: "Euchre Freekz",
-      description: "Live online card game, built freelance. Real-time multiplayer with accounts and a backend.",
-      link: "https://euchrefreekz.com/",
-      skills: ["Photon Fusion", "Supabase", "WebGL", "iOS"],
+      description: "Live online card game, built freelance: real-time tables on Photon Fusion, accounts and data on Supabase.",
+      meta: "Freelance · WebGL and iOS",
+      link: { label: "euchrefreekz.com", href: "https://euchrefreekz.com/" },
     },
     {
-      name: "8-player Horse Racing",
-      description: "Online racing for up to 8 players, with synced rider and horse animation.",
-      link: "",
-      skills: ["Coeus Solutions", "Photon PUN2", "Mobile"],
-    },
-    {
-      name: "Galactic Acers",
-      description: "Idle / incremental mobile game.",
-      link: "",
-      skills: ["Coeus Solutions", "Mobile"],
+      name: "8-player horse racing",
+      description: "Online racing for up to 8 players on Photon PUN2, with rider and horse animation kept in sync.",
+      meta: "Coeus Solutions · Mobile",
+      link: null,
     },
   ],
   mobileTitles: [
+    ["Galactic Acers (idle)", "Coeus Solutions"],
     ["Highway Frenzy", "Rift Games"],
     ["Football Somo", "Rift Games"],
     ["5 car-parking and driving sims", "Verx Solutions"],
@@ -126,14 +128,14 @@ export const siteConfig = {
   ],
 
   experience: [
-    { company: "FRAG Games", title: "Unity Developer", dateRange: "Apr 2025 – now", bullets: ["Bolt Action for Slitherine (PC, Steam).", "Ported Dastaan from PC to Xbox; cut GC allocations about 40% with object pooling."] },
-    { company: "Coeus Solutions", title: "Unity Developer", dateRange: "Sep 2023 – Mar 2025", bullets: ["8-player online horse racing with Photon PUN2.", "Galactic Acers, an idle mobile game."] },
-    { company: "Rift Games", title: "Unity Developer", dateRange: "May – Aug 2023", bullets: ["Highway Frenzy and Football Somo for mobile."] },
-    { company: "Verx Solutions", title: "Unity Developer", dateRange: "Aug 2022 – Apr 2023", bullets: ["Five car-parking and driving sims, and Urdu Word Scramble, for mobile."] },
+    { company: "FRAG Games", title: "Unity Developer", dates: "Apr 2025 – now" },
+    { company: "Coeus Solutions", title: "Unity Developer", dates: "Sep 2023 – Mar 2025" },
+    { company: "Rift Games", title: "Unity Developer", dates: "May – Aug 2023" },
+    { company: "Verx Solutions", title: "Unity Developer", dates: "Aug 2022 – Apr 2023" },
   ],
-  education: [
-    { school: "FAST-NUCES", degree: "BS Computer Science", dateRange: "2019 – 2023", achievements: [] as string[] },
-  ],
+
+  contact:
+    "I take freelance Unity work: online multiplayer (Photon Fusion, PUN2), porting, and performance work on existing projects.",
 };
 
 export type Game = (typeof siteConfig.games)[number];

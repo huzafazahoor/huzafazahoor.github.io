@@ -1,56 +1,14 @@
 ---
 import { siteConfig } from "../config";
-import Socials from "./Socials.astro";
-
-interface Props {
-  dark?: boolean;
-}
-const { dark = false } = Astro.props;
-
-const links = [
-  { label: "About", href: "/#about" },
-  { label: "Games", href: "/games/" },
-  { label: "Work", href: "/#projects" },
-  { label: "Experience", href: "/#experience" },
-];
 ---
 
-<footer
-  class={dark ? "relative border-t border-white/10 bg-[#0b0c0f]" : "relative bg-gray-50 border-t border-gray-200"}
->
-  <div class="mx-auto max-w-6xl px-6 py-12 lg:px-8">
-    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-8">
-      <div class="flex flex-col gap-4">
-        <h3 class={`text-2xl font-bold ${dark ? "text-white" : "text-gray-800"}`}>
-          {siteConfig.name}
-        </h3>
-        <p class={dark ? "text-gray-400" : "text-base text-gray-600"}>{siteConfig.title}</p>
-        <Socials class={dark ? "text-gray-400" : "text-gray-600"} />
-        <a
-          href={`mailto:${siteConfig.social.email}`}
-          class={`text-sm ${dark ? "text-gray-400 hover:text-white" : "text-gray-600 hover:text-gray-900"}`}
-        >
-          {siteConfig.social.email}
-        </a>
-      </div>
-
-      <div class="flex flex-col md:items-end gap-4">
-        <nav class="flex flex-wrap gap-x-8 gap-y-2">
-          {
-            links.map((link) => (
-              <a
-                href={link.href}
-                class={`text-sm transition-colors ${dark ? "text-gray-400 hover:text-white" : "text-gray-600 hover:text-gray-800"}`}
-              >
-                {link.label}
-              </a>
-            ))
-          }
-        </nav>
-        <p class={`text-sm ${dark ? "text-gray-500" : "text-gray-500"}`}>
-          © {new Date().getFullYear()} {siteConfig.name}
-        </p>
-      </div>
-    </div>
+<footer class="border-t border-line">
+  <div class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-4 px-5 py-8 text-sm text-muted sm:px-8">
+    <span>© {new Date().getFullYear()} {siteConfig.name}</span>
+    <span class="flex gap-5">
+      <a href={`mailto:${siteConfig.social.email}`} class="hover:text-text">Email</a>
+      <a href={siteConfig.social.github} target="_blank" rel="noopener noreferrer" class="hover:text-text">GitHub</a>
+      <a href={siteConfig.social.upwork} target="_blank" rel="noopener noreferrer" class="hover:text-text">Upwork</a>
+    </span>
   </div>
 </footer>

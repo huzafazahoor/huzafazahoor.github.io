@@ -1,41 +1,30 @@
 ---
 import { siteConfig } from "../config";
 
-interface Props {
-  dark?: boolean;
-}
-const { dark = false } = Astro.props;
-
-// Links start with "/" so they work from the Games page as well.
-const items = [
-  { label: "Home", href: "/", show: dark },
-  { label: "About", href: "/#about", show: true },
-  { label: "Games", href: "/games/", show: siteConfig.games.length > 0 },
-  { label: "Work", href: "/#projects", show: siteConfig.projects.length > 0 },
-  { label: "Experience", href: "/#experience", show: siteConfig.experience.length > 0 },
-  { label: "Education", href: "/#education", show: siteConfig.education.length > 0 },
-].filter((item) => item.show);
-
-const linkClass = dark
-  ? "text-gray-300 hover:text-white transition-colors font-medium"
-  : "text-gray-700 hover:text-black transition-colors font-medium";
+const links = [
+  { label: "Games", href: "/games/" },
+  { label: "Work", href: "/#work" },
+  { label: "Contact", href: "/#contact" },
+];
+const current = Astro.url.pathname;
 ---
 
-<header
-  id="header"
-  data-dark={dark ? "true" : "false"}
-  class="fixed top-0 left-0 right-0 z-50 transition-all duration-300"
->
-  <nav class="max-w-7xl mx-auto px-5 sm:px-8 py-4">
-    <ul class="flex items-center gap-5 sm:gap-8 justify-center text-sm sm:text-base">
+<header class="sticky top-0 z-50 border-b border-line/70 bg-ink/90 backdrop-blur-sm">
+  <nav class="mx-auto flex max-w-5xl items-center justify-between px-5 py-3.5 sm:px-8">
+    <a href="/" class="font-semibold tracking-tight text-text hover:text-amber">{siteConfig.name}</a>
+    <ul class="flex items-center gap-5 text-sm sm:gap-7">
       {
-        items.map((item) => (
-          <li class={item.label === "Games" || item.label === "Home" ? "" : "hidden md:block"}>
+        links.map((link) => (
+          <li>
             <a
-              href={item.href}
-              class={item.label === "Games" ? `${linkClass} !text-[var(--accent-color)]` : linkClass}
+              href={link.href}
+              class={
+                current.startsWith("/games") && link.href === "/games/"
+                  ? "text-amber"
+                  : "text-muted transition-colors hover:text-text"
+              }
             >
-              {item.label}
+              {link.label}
             </a>
           </li>
         ))
@@ -43,21 +32,3 @@ const linkClass = dark
     </ul>
   </nav>
 </header>
-
-<script>
-  const header = document.getElementById("header");
-  const dark = header?.dataset.dark === "true";
-  const tint = dark ? ["bg-[#0d0e11]/85", "backdrop-blur-sm"] : ["bg-white/80", "backdrop-blur-sm"];
-  const update = () => {
-    if (window.scrollY > 100) header?.classList.add(...tint);
-    else header?.classList.remove(...tint);
-  };
-  window.addEventListener("scroll", update, { passive: true });
-  update();
-</script>
-
-<style>
-  html {
-    scroll-behavior: smooth;
-  }
-</style>
